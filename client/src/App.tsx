@@ -1,11 +1,11 @@
 import React from 'react';
 import './App.css';
-import { ApiTestComponent } from "./lmr-components/ApiTestComponent";
+import { TabsView } from './components/Tabs/TabsView';
 
 function App() {
   return (
     <div className="App">
-      <ApiTestComponent />
+      <TabsView />
     </div>
   );
 }
