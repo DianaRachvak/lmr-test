@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { TextField } from '@material-ui/core';
-import { fetchTrades } from '../../apis/apiCalls';
-import { Trade } from '../../models/LmrTestModels';
+import { fetchPortfolios, fetchTrades } from '../../apis/apiCalls';
+import { Portfolio, Trade } from '../../models/LmrTestModels';
 import { TradeGrid } from './TradeGrid';
 import { Loader } from '../Loader/Loader';
 
 export function TradeSearch() {
   const [ticker, setTicker] = useState('');
   const [trades, setTrades] = useState<Trade[]>([]);
+  const [portfollios, setPortfollios] = useState<Portfolio[]>([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -17,6 +18,10 @@ export function TradeSearch() {
     fetchTrades(ticker || undefined)
       .then((data) => active && setTrades(data))
       .finally(() => active && setLoading(false));
+
+    fetchPortfolios()
+    .then((data) => active && setPortfollios(data))
+    .finally(() => active && setLoading(false));
 
     return () => {
       active = false;
@@ -39,6 +44,7 @@ export function TradeSearch() {
           style={{ width: 400 }}
         />
       </div>
+      <p>Trades count: {trades?.length}</p>
 
       {loading && <Loader />}
       <TradeGrid
